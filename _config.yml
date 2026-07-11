@@ -1,7 +1,7 @@
-title: DevNotes
+title: Devdocs
 description: My personal dev learning notes
 baseurl: ""       # if repo is username.github.io, leave ""
-                  # if repo is username.github.io/devnotes, put "/devnotes"
+                  # if repo is username.github.io/devdocs, put "/devdocs"
 url: ""
 
 markdown: kramdown

@@ -1,19 +1,19 @@
-# DevNotes — Personal Learning Site
+# Devdocs — Personal Learning Site
 
-A W3Schools-style GitHub Pages site for personal dev notes.
+A GitHub Pages site for personal dev notes.
 Write notes in Markdown → push → site updates automatically.
 
 ---
 
 ## Setup (one time only)
 
-1. Create a new GitHub repo (e.g. `devnotes`)
+1. Create a new GitHub repo (e.g. `devdocs`)
 2. Upload all these files to the repo root
 3. Go to **Settings → Pages → Source: Deploy from branch → main**
-4. Your site is live at `https://YOUR-USERNAME.github.io/devnotes/`
+4. Your site is live at `https://YOUR-USERNAME.github.io/devdocs/`
 
 If the repo name is `YOUR-USERNAME.github.io`, set `baseurl: ""` in `_config.yml`.
-Otherwise set `baseurl: "/devnotes"` (your repo name).
+Otherwise set `baseurl: "/devdocs"` (your repo name).
 
 ---
 
@@ -65,7 +65,7 @@ That's it. The header tab and sidebar link appear automatically.
 
 ## File structure
 ```
-devnotes/
+devdocs/
 ├── _config.yml          ← site title, baseurl
 ├── _data/
 │   └── topics.yml       ← ALL navigation defined here

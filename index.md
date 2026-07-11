@@ -3,7 +3,7 @@ layout: default
 title: Home
 ---
 
-## Welcome to DevNotes
+## Welcome to Devdocs
 
 Pick a topic from the header to start reading.
 
