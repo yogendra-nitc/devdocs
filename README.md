@@ -1,6 +1,6 @@
 # Devdocs — Personal Learning Site
 
-A GitHub Pages site for personal dev notes.
+A GitHub Pages site for personal dev documents.
 Write notes in Markdown → push → site updates automatically.
 
 ---
