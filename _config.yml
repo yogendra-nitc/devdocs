@@ -1,0 +1,12 @@
+title: DevNotes
+description: My personal dev learning notes
+baseurl: ""       # if repo is username.github.io, leave ""
+                  # if repo is username.github.io/devnotes, put "/devnotes"
+url: ""
+
+markdown: kramdown
+highlighter: rouge   # syntax highlighting for code blocks
+
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
