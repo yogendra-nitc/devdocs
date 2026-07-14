@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ page.title }} | {{ site.title }}</title>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}" />
+</head>
+<body>
+
+  <!-- ── TOP HEADER ── -->
+  <header class="site-header">
+    <div class="header-left">
+      <!-- Hamburger: only visible on mobile -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle sidebar">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    </div>
+
+    <!-- Topic tabs: scroll horizontally on mobile -->
+    <nav class="topic-nav">
+      {% for topic in site.data.topics %}
+      <a href="{{ topic.url | relative_url }}"
+         class="topic-tab {% if page.topic == topic.id %}active{% endif %}">
+        {{ topic.label }}
+      </a>
+      {% endfor %}
+    </nav>
+  </header>
+
+  <!-- Overlay: tapping it closes the sidebar on mobile -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ── BODY: SIDEBAR + CONTENT ── -->
+  <div class="page-body">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        {% assign current_topic = site.data.topics | where: "id", page.topic | first %}
+        {% if current_topic %}
+          {% for chapter in current_topic.chapters %}
+          <div class="chapter-group">
+            <div class="chapter-heading">{{ chapter.title }}</div>
+            {% for item in chapter.pages %}
+            <a href="{{ item.url | relative_url }}"
+               class="sidebar-link {% if page.url == item.url %}active{% endif %}">
+              {{ item.title }}
+            </a>
+            {% endfor %}
+          </div>
+          {% endfor %}
+        {% else %}
+          <p class="sidebar-empty">Select a topic above.</p>
+        {% endif %}
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content" id="content">
+      <div class="content-meta">
+        {% if page.topic %}<span class="breadcrumb">{{ page.topic | capitalize }} › {{ page.chapter }}</span>{% endif %}
+      </div>
+      <h1>{{ page.title }}</h1>
+      {{ content }}
+    </main>
+
+  </div>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const sidebar   = document.getElementById('sidebar');
+    const overlay   = document.getElementById('overlay');
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      overlay.classList.add('show');
+      hamburger.classList.add('active');
+    }
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('show');
+      hamburger.classList.remove('active');
+    }
+
+    hamburger.addEventListener('click', () => {
+      sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
+    });
+    overlay.addEventListener('click', closeSidebar);
+
+    // Close sidebar when a link is tapped on mobile
+    sidebar.querySelectorAll('.sidebar-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth < 768) closeSidebar();
+      });
+    });
+  </script>
+
+</body>
+</html>

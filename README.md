@@ -1,138 +1,87 @@
-# DevDocs – Tutorial Website
+# Devdocs — Personal Learning Site
 
-A clean, tutorial site you can host on **GitHub Pages** for free.
-
-## 📁 File Structure
-
-```
-tutorial-site/
-├── index.html      ← Main HTML structure
-├── style.css       ← All styling
-├── data.js         ← All tutorial content (topics, chapters, pages)
-├── app.js          ← Navigation and rendering logic
-└── README.md       ← This file
-```
+A GitHub Pages site for personal dev documents.
+Write notes in Markdown → push → site updates automatically.
 
 ---
 
-## 🚀 Deploy to GitHub Pages
+## Setup (one time only)
 
-### Step 1 – Create a GitHub Repository
+1. Create a new GitHub repo (e.g. `devdocs`)
+2. Upload all these files to the repo root
+3. Go to **Settings → Pages → Source: Deploy from branch → main**
+4. Your site is live at `https://YOUR-USERNAME.github.io/devdocs/`
 
-1. Go to [github.com](https://github.com) and sign in.
-2. Click **"New repository"**.
-3. Name it `devdocs` (or anything you like).
-4. Keep it **Public**.
-5. Click **"Create repository"**.
-
-### Step 2 – Upload Files
-
-**Option A – via GitHub web UI (easiest):**
-1. Click **"uploading an existing file"** on the repo page.
-2. Drag and drop all 4 files (`index.html`, `style.css`, `data.js`, `app.js`).
-3. Click **"Commit changes"**.
-
-**Option B – via Git CLI:**
-```bash
-git init
-git add .
-git commit -m "Initial tutorial site"
-git remote add origin https://github.com/YOUR_USERNAME/devdocs.git
-git push -u origin main
-```
-
-### Step 3 – Enable GitHub Pages
-
-1. Go to your repo → **Settings** → **Pages** (left sidebar).
-2. Under **"Source"**, select branch `main` and folder `/ (root)`.
-3. Click **Save**.
-4. Your site will be live at:  
-   `https://YOUR_USERNAME.github.io/devdocs/`
-
-> It may take 1–2 minutes to go live the first time.
+If the repo name is `YOUR-USERNAME.github.io`, set `baseurl: ""` in `_config.yml`.
+Otherwise set `baseurl: "/devdocs"` (your repo name).
 
 ---
 
-## ✏️ How to Add Your Own Content
+## Adding a new topic (e.g. DSA)
 
-### Add a New Topic (e.g. "React")
-
-In `data.js`, add to the `TOPICS` object:
-
-```js
-react: {
-  label: "React Tutorial",
-  chapters: [
-    {
-      id: "react-intro",
-      title: "Introduction",
-      icon: "⚛️",
-      subtopics: [
-        { id: "react-what-is", title: "What is React?" },
-        { id: "react-setup",   title: "Setup & Create App" },
-      ]
-    },
-  ]
-}
+**Step 1** — Add to `_data/topics.yml`:
+```yaml
+- id: dsa
+  label: DSA
+  url: /dsa/arrays/introduction
+  chapters:
+    - title: Arrays
+      pages:
+        - title: Introduction
+          url: /dsa/arrays/introduction
 ```
 
-Then add a button in `index.html`:
-```html
-<button class="topic-btn" data-topic="react">React</button>
+**Step 2** — Create the file `dsa/arrays/introduction.md`:
+```markdown
+---
+layout: default
+title: Arrays Introduction
+topic: dsa
+chapter: Arrays
+---
+
+Your content here...
 ```
 
-### Add Page Content
-
-In `data.js`, add to the `CONTENT` object:
-
-```js
-"react-what-is": {
-  title: "What is React?",
-  topic: "React",
-  body: `
-    <p class="intro">React is a JavaScript library for building user interfaces...</p>
-    <h2>Key Concepts</h2>
-    <ul>
-      <li>Components</li>
-      <li>JSX</li>
-      <li>State & Props</li>
-    </ul>
-  `
-},
-```
-
-### Supported HTML Elements in `body`
-
-| Element | Class | Usage |
-|---|---|---|
-| `<p class="intro">` | intro | Lead paragraph with blue left border |
-| `<h2>` | — | Section heading |
-| `<h3>` | — | Sub-section heading |
-| `<div class="code-block">` | code-block | Dark code block |
-| `<div class="note-box">` | note-box | Yellow warning box |
-| `<div class="info-box">` | info-box | Blue info box |
-| `<table>` | — | Styled comparison table |
-| `<ul>` / `<ol>` | — | Bullet/numbered list |
+That's it. The header tab and sidebar link appear automatically.
 
 ---
 
-## 🎨 Customizing Colors
+## Markdown formatting cheatsheet
 
-Edit the CSS variables at the top of `style.css`:
-
-```css
-:root {
-  --accent:    #2563eb;   /* Change to your brand color */
-  --text:      #1a1d23;   /* Main text color */
-  --bg:        #f7f8fa;   /* Page background */
-  --surface:   #ffffff;   /* Card / sidebar background */
-}
-```
+| What | How |
+|------|-----|
+| Code block | ` ```java ... ``` ` |
+| Inline code | `` `code` `` |
+| Blue note box | `<div class="note">text</div>` |
+| Yellow warning | `<div class="important">text</div>` |
+| Interview Q&A | See sample files |
+| Section heading | `## Heading` |
+| Sub-heading | `### Sub-heading` |
+| Bold | `**text**` |
+| Table | standard markdown table |
 
 ---
 
-## 📱 Responsive
+## File structure
+```
+devdocs/
+├── _config.yml          ← site title, baseurl
+├── _data/
+│   └── topics.yml       ← ALL navigation defined here
+├── _layouts/
+│   └── default.html     ← the W3Schools layout (don't touch)
+├── assets/css/
+│   └── style.css        ← visual styling
+├── index.md             ← home page
+├── python/
+│   └── basics/
+│       └── variables.md
+└── springboot/
+    └── basics/
+        └── annotations.md
+```
 
-The site is fully responsive:
-- **Desktop** – Fixed sidebar + scrollable content
-- **Mobile** – Hamburger menu opens/closes the sidebar
+---
+## Command to execute ##
+bundle exec jekyll serve --config _config.yml,_config_local.yml

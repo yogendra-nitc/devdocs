@@ -1,0 +1,132 @@
+# ─────────────────────────────────────────────
+# This is your MASTER NAVIGATION FILE
+# Add a new topic or chapter here and it
+# automatically appears in header + sidebar
+# ─────────────────────────────────────────────
+
+- id: python
+  label: Python
+  url: /python/basics/introduction
+  chapters:
+    - title: Basics
+      pages:
+        - title: Introduction
+          url: /python/basics/introduction
+        - title: Variables & Types
+          url: /python/basics/variables
+        - title: Operators
+          url: /python/basics/operators
+        - title: Control Flow
+          url: /python/basics/control-flow
+    - title: Functions
+      pages:
+        - title: Defining Functions
+          url: /python/functions/defining
+        - title: Lambda
+          url: /python/functions/lambda
+        - title: Decorators
+          url: /python/functions/decorators
+    - title: OOP
+      pages:
+        - title: Classes
+          url: /python/oop/classes
+        - title: Inheritance
+          url: /python/oop/inheritance
+    - title: Interview Questions
+      pages:
+        - title: Top 20 Questions
+          url: /python/interview/top-20
+
+- id: java
+  label: Java
+  url: /java/basics/introduction
+  chapters:
+    - title: Basics
+      pages:
+        - title: Introduction
+          url: /java/basics/introduction
+        - title: Data Types
+          url: /java/basics/data-types
+    - title: Collections
+      pages:
+        - title: List & ArrayList
+          url: /java/collections/list
+        - title: HashMap
+          url: /java/collections/hashmap
+    - title: Interview Questions
+      pages:
+        - title: Top 30 Questions
+          url: /java/interview/top-30
+
+- id: springboot
+  label: Spring Boot
+  url: /springboot/basics/introduction
+  chapters:
+    - title: Basics
+      pages:
+        - title: Introduction
+          url: /springboot/basics/introduction
+        - title: Annotations
+          url: /springboot/basics/annotations
+        - title: Auto Configuration
+          url: /springboot/basics/auto-config
+    - title: REST API
+      pages:
+        - title: Creating REST APIs
+          url: /springboot/rest/creating-apis
+        - title: Request Mapping
+          url: /springboot/rest/request-mapping
+    - title: Interview Questions
+      pages:
+        - title: Top 25 Questions
+          url: /springboot/interview/top-25
+
+- id: sql
+  label: SQL
+  url: /sql/basics/introduction
+  chapters:
+    - title: Basics
+      pages:
+        - title: Introduction
+          url: /sql/basics/introduction
+        - title: SELECT Queries
+          url: /sql/basics/select
+    - title: Joins
+      pages:
+        - title: Inner Join
+          url: /sql/joins/inner
+        - title: Left & Right Join
+          url: /sql/joins/left-right
+    - title: Interview Questions
+      pages:
+        - title: Top 20 Questions
+          url: /sql/interview/top-20
+
+- id: kafka
+  label: Kafka
+  url: /kafka/basics/introduction
+  chapters:
+    - title: Basics
+      pages:
+        - title: Introduction
+          url: /kafka/basics/introduction
+        - title: Producers & Consumers
+          url: /kafka/basics/producers-consumers
+        - title: Topics & Partitions
+          url: /kafka/basics/topics-partitions
+    - title: ecosystem
+      pages:
+        - title: Connectors
+          url: /kafka/ecosystem/connectors
+        - title: Streams
+          url: /kafka/ecosystem/streams
+        - title: KSQL
+          url: /kafka/ecosystem/ksql
+        - title: Schema Registry
+          url: /kafka/ecosystem/schema-registry
+        - title: REST Proxy
+          url: /kafka/ecosystem/rest-proxy
+    - title: Interview Questions
+      pages:
+        - title: Top 20 Questions
+          url: /kafka/interview/top-20

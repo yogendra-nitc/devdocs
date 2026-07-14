@@ -1,0 +1,12 @@
+title: Devdocs
+description: My personal dev learning documents
+baseurl: "/devdocs"       # if repo is username.github.io, leave ""
+                  # if repo is username.github.io/devdocs, put "/devdocs"
+url: "https://yogendra-nitc.github.io"
+
+markdown: kramdown
+highlighter: rouge   # syntax highlighting for code blocks
+
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
