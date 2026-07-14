@@ -81,3 +81,7 @@ devdocs/
     └── basics/
         └── annotations.md
 ```
+
+---
+## Command to execute ##
+bundle exec jekyll serve --config _config.yml,_config_local.yml

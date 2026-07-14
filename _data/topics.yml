@@ -101,3 +101,32 @@
       pages:
         - title: Top 20 Questions
           url: /sql/interview/top-20
+
+- id: kafka
+  label: Kafka
+  url: /kafka/basics/introduction
+  chapters:
+    - title: Basics
+      pages:
+        - title: Introduction
+          url: /kafka/basics/introduction
+        - title: Producers & Consumers
+          url: /kafka/basics/producers-consumers
+        - title: Topics & Partitions
+          url: /kafka/basics/topics-partitions
+    - title: ecosystem
+      pages:
+        - title: Connectors
+          url: /kafka/ecosystem/connectors
+        - title: Streams
+          url: /kafka/ecosystem/streams
+        - title: KSQL
+          url: /kafka/ecosystem/ksql
+        - title: Schema Registry
+          url: /kafka/ecosystem/schema-registry
+        - title: REST Proxy
+          url: /kafka/ecosystem/rest-proxy
+    - title: Interview Questions
+      pages:
+        - title: Top 20 Questions
+          url: /kafka/interview/top-20
